@@ -1,9 +1,25 @@
 {
   "name": "@nestjs-toolkit/chunk-stream",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "A simple chunk stream for NestJS",
   "author": "Valmir Barbosa",
   "license": "MIT",
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./transforms": {
+      "types": "./transforms/index.d.ts",
+      "default": "./transforms/index.js"
+    },
+    "./*": {
+      "types": "./*.d.ts",
+      "default": "./*.js"
+    },
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "rimraf -rf dist && tsc -p tsconfig.build.json && yarn copy",
     "copy": "cp package.json README.md LICENSE dist",
